@@ -1,194 +1,194 @@
-<!doctype html> 
-<html lang="en"> 
-<head>   
-  <meta charset="utf-8" />   
-  <title>Service Deployment via Smart Contract (Demo)</title>   
-  <meta name="viewport" content="width=device-width, initial-scale=1" />   
-  <!-- Tailwind (CDN) for quick styling -->   
-  <script src="https://cdn.tailwindcss.com"></script>   
-  <!-- Ethers v6 (UMD) -->   
-  <script src="https://cdn.jsdelivr.net/npm/ethers/dist/ethers.umd.min.js"></script> 
-</head> 
-<body class="min-h-screen bg-slate-50 text-slate-900">   
-  <div class="max-w-xl mx-auto p-6">     
-    <header class="mb-6">       
-      <h1 class="text-2xl font-bold">Deployment of Services using Smart Contract</h1>       
-      <p class="text-sm text-slate-600">Pay on-chain → Access unlocked</p>     
-    </header>      
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Service Deployment via Smart Contract (Demo)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind (CDN) for quick styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Ethers v6 (UMD) -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers/dist/ethers.umd.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <div class="max-w-xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-2xl font-bold">Deployment of Services using Smart Contract</h1>
+      <p class="text-sm text-slate-600">Pay on-chain → Access unlocked</p>
+    </header>
 
-    <div class="flex items-center gap-3 mb-4">       
-      <button id="connectBtn" class="px-4 py-2 rounded-xl bg-black text-white">Connect Wallet</button>       
-      <span id="account" class="text-sm text-slate-700"></span>       
-      <span id="network" class="text-xs px-2 py-1 rounded bg-slate-200"></span>     
-    </div>      
+    <div class="flex items-center gap-3 mb-4">
+      <button id="connectBtn" class="px-4 py-2 rounded-xl bg-black text-white">Connect Wallet</button>
+      <span id="account" class="text-sm text-slate-700"></span>
+      <span id="network" class="text-xs px-2 py-1 rounded bg-slate-200"></span>
+    </div>
 
-    <div class="p-4 rounded-2xl bg-white shadow mb-4">       
-      <div class="text-sm text-slate-600">Contract</div>       
-      <div class="flex gap-2 items-center mt-1">         
-        <input id="contractAddr" class="w-full border rounded-lg px-3 py-2" value="0xeF536E8781Be2205bdEA09121e6040304C9A7E1b">         
-        <button id="loadBtn" class="px-3 py-2 rounded-lg bg-slate-800 text-white text-sm">Load</button>       
-      </div>       
-      <div class="mt-3 text-sm">         
-        <div>Price: <span id="priceEth" class="font-semibold">—</span> ETH</div>         
-        <div>Status: <span id="status" class="px-2 py-1 rounded bg-slate-100">Not loaded</span></div>       
-      </div>     
-    </div>      
+    <div class="p-4 rounded-2xl bg-white shadow mb-4">
+      <div class="text-sm text-slate-600">Contract</div>
+      <div class="flex gap-2 items-center mt-1">
+        <input id="contractAddr" class="w-full border rounded-lg px-3 py-2" value="<PASTE_YOUR_CONTRACT_ADDRESS_HERE>">
+        <button id="loadBtn" class="px-3 py-2 rounded-lg bg-slate-800 text-white text-sm">Load</button>
+      </div>
+      <div class="mt-3 text-sm">
+        <div>Price: <span id="priceEth" class="font-semibold">—</span> ETH</div>
+        <div>Status: <span id="status" class="px-2 py-1 rounded bg-slate-100">Not loaded</span></div>
+      </div>
+    </div>
 
-    <div class="grid gap-3 grid-cols-2 mb-4">       
-      <button id="payBtn" class="px-4 py-3 rounded-2xl bg-emerald-600 text-white disabled:opacity-50" disabled>Pay for Service</button>       
-      <button id="checkBtn" class="px-4 py-3 rounded-2xl bg-indigo-600 text-white disabled:opacity-50" disabled>Check My Access</button>     
-    </div>      
+    <div class="grid gap-3 grid-cols-2 mb-4">
+      <button id="payBtn" class="px-4 py-3 rounded-2xl bg-emerald-600 text-white disabled:opacity-50" disabled>Pay for Service</button>
+      <button id="checkBtn" class="px-4 py-3 rounded-2xl bg-indigo-600 text-white disabled:opacity-50" disabled>Check My Access</button>
+    </div>
 
-    <div id="result" class="text-sm text-slate-700 mb-4"></div>      
+    <div id="result" class="text-sm text-slate-700 mb-4"></div>
 
-    <!-- Your “service” (hidden until access granted) -->     
-    <div id="unlocked" class="hidden p-5 rounded-2xl bg-gradient-to-br from-amber-100 to-emerald-100 border">       
-      <h2 class="font-semibold mb-2">Unlocked Service</h2>       
-      <p class="mb-2">🎉 You now have access. In a real system, this could reveal an API key, dataset link, or premium feature.</p>       
-      <ul class="list-disc ml-6 text-sm">         
-        <li>Example API endpoint: <code>/api/premium/weather?city=Mumbai</code></li>         
-        <li>Example dataset link: <code>ipfs://Qm.../dataset.csv</code></li>       
-      </ul>     
-    </div>   
-  </div>    
+    <!-- Your “service” (hidden until access granted) -->
+    <div id="unlocked" class="hidden p-5 rounded-2xl bg-gradient-to-br from-amber-100 to-emerald-100 border">
+      <h2 class="font-semibold mb-2">Unlocked Service</h2>
+      <p class="mb-2">🎉 You now have access. In a real system, this could reveal an API key, dataset link, or premium feature.</p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>Example API endpoint: <code>/api/premium/weather?city=Mumbai</code></li>
+        <li>Example dataset link: <code>ipfs://Qm.../dataset.csv</code></li>
+      </ul>
+    </div>
+  </div>
 
-  <script>     
-    // ======= Contract address after deploy =======     
-    let CONTRACT_ADDRESS = document.getElementById('contractAddr').value;      
+  <script>
+    // ======= Edit this only: your contract address after deploy =======
+    let CONTRACT_ADDRESS = document.getElementById('contractAddr').value;
 
-    // ABI of deployed contract     
-    const ABI = [ 	
-      { "inputs":[ { "internalType":"uint256","name":"_price","type":"uint256" } ],"stateMutability":"nonpayable","type":"constructor" }, 	
-      { "anonymous":false,"inputs":[ { "indexed":false,"internalType":"uint256","name":"oldPrice","type":"uint256" },{ "indexed":false,"internalType":"uint256","name":"newPrice","type":"uint256" } ],"name":"PriceUpdated","type":"event" }, 	
-      { "anonymous":false,"inputs":[ { "indexed":true,"internalType":"address","name":"user","type":"address" },{ "indexed":false,"internalType":"uint256","name":"amount","type":"uint256" } ],"name":"ServicePurchased","type":"event" }, 	
-      { "anonymous":false,"inputs":[ { "indexed":true,"internalType":"address","name":"to","type":"address" },{ "indexed":false,"internalType":"uint256","name":"amount","type":"uint256" } ],"name":"Withdraw","type":"event" }, 	
-      { "inputs":[ { "internalType":"address","name":"user","type":"address" } ],"name":"checkAccess","outputs":[ { "internalType":"bool","name":"","type":"bool" } ],"stateMutability":"view","type":"function" }, 	
-      { "inputs":[ { "internalType":"address","name":"","type":"address" } ],"name":"hasAccess","outputs":[ { "internalType":"bool","name":"","type":"bool" } ],"stateMutability":"view","type":"function" }, 	
-      { "inputs":[],"name":"owner","outputs":[ { "internalType":"address","name":"","type":"address" } ],"stateMutability":"view","type":"function" }, 	
-      { "inputs":[],"name":"payForService","outputs":[],"stateMutability":"payable","type":"function" }, 	
-      { "inputs":[],"name":"price","outputs":[ { "internalType":"uint256","name":"","type":"uint256" } ],"stateMutability":"view","type":"function" }, 	
-      { "inputs":[ { "internalType":"uint256","name":"_price","type":"uint256" } ],"name":"setPrice","outputs":[],"stateMutability":"nonpayable","type":"function" }, 	
-      { "inputs":[ { "internalType":"address payable","name":"to","type":"address" } ],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function" } 
-    ];      
+    // ABI must match the deployed contract above
+    const ABI = [
+      {"inputs":[{"internalType":"uint256","name":"_price","type":"uint256"}],"stateMutability":"nonpayable","type":"constructor"},
+      {"inputs":[{"internalType":"address","name":"user","type":"address"}],"name":"checkAccess","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+      {"inputs":[],"name":"hasAccess","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+      {"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},
+      {"inputs":[],"name":"payForService","outputs":[],"stateMutability":"payable","type":"function"},
+      {"inputs":[],"name":"price","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+      {"inputs":[{"internalType":"uint256","name":"_price","type":"uint256"}],"name":"setPrice","outputs":[],"stateMutability":"nonpayable","type":"function"},
+      {"inputs":[{"internalType":"address payable","name":"to","type":"address"}],"name":"withdraw","outputs":[],"stateMutability":"nonpayable","type":"function"},
+      {"anonymous":false,"inputs":[{"indexed":false,"internalType":"uint256","name":"oldPrice","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"newPrice","type":"uint256"}],"name":"PriceUpdated","type":"event"},
+      {"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"ServicePurchased","type":"event"},
+      {"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"Withdraw","type":"event"}
+    ];
 
-    const elements = {       
-      connectBtn: document.getElementById('connectBtn'),       
-      account: document.getElementById('account'),       
-      network: document.getElementById('network'),       
-      priceEth: document.getElementById('priceEth'),       
-      status: document.getElementById('status'),       
-      payBtn: document.getElementById('payBtn'),       
-      checkBtn: document.getElementById('checkBtn'),       
-      result: document.getElementById('result'),       
-      unlocked: document.getElementById('unlocked'),       
-      loadBtn: document.getElementById('loadBtn'),       
-      contractAddr: document.getElementById('contractAddr'),     
-    };      
+    const elements = {
+      connectBtn: document.getElementById('connectBtn'),
+      account: document.getElementById('account'),
+      network: document.getElementById('network'),
+      priceEth: document.getElementById('priceEth'),
+      status: document.getElementById('status'),
+      payBtn: document.getElementById('payBtn'),
+      checkBtn: document.getElementById('checkBtn'),
+      result: document.getElementById('result'),
+      unlocked: document.getElementById('unlocked'),
+      loadBtn: document.getElementById('loadBtn'),
+      contractAddr: document.getElementById('contractAddr'),
+    };
 
-    const SEPOLIA_HEX = '0xaa36a7'; // chainId 11155111      
+    const SEPOLIA_HEX = '0xaa36a7'; // chainId 11155111
 
-    let provider, signer, contract, currentPriceWei;      
+    let provider, signer, contract, currentPriceWei;
 
-    function log(msg) {       
-      elements.result.textContent = msg;     
-    }      
+    function log(msg) {
+      elements.result.textContent = msg;
+    }
 
-    async function ensureSepolia() {       
-      const chainId = await window.ethereum.request({ method: 'eth_chainId' });       
-      if (chainId !== SEPOLIA_HEX) {         
-        try {           
-          await window.ethereum.request({             
-            method: 'wallet_switchEthereumChain',             
-            params: [{ chainId: SEPOLIA_HEX }]           
-          });         
-        } catch (err) {           
-          alert('Please switch MetaMask to "Sepolia" network and try again.');           
-          throw err;         
-        }       
-      }       
-      elements.network.textContent = 'Sepolia';     
-    }      
+    async function ensureSepolia() {
+      const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+      if (chainId !== SEPOLIA_HEX) {
+        try {
+          await window.ethereum.request({
+            method: 'wallet_switchEthereumChain',
+            params: [{ chainId: SEPOLIA_HEX }]
+          });
+        } catch (err) {
+          alert('Please switch MetaMask to "Sepolia" network and try again.');
+          throw err;
+        }
+      }
+      elements.network.textContent = 'Sepolia';
+    }
 
-    async function connect() {       
-      if (!window.ethereum) {         
-        alert('MetaMask not found. Install it and refresh.');         
-        return;       
-      }       
-      await ensureSepolia();       
-      provider = new ethers.BrowserProvider(window.ethereum);       
-      await provider.send('eth_requestAccounts', []);       
-      signer = await provider.getSigner();       
-      const addr = await signer.getAddress();       
-      elements.account.textContent = addr.slice(0, 6) + '...' + addr.slice(-4);       
-      elements.connectBtn.textContent = 'Connected';       
-      elements.connectBtn.disabled = true;       
-      elements.payBtn.disabled = false;       
-      elements.checkBtn.disabled = false;     
-    }      
+    async function connect() {
+      if (!window.ethereum) {
+        alert('MetaMask not found. Install it and refresh.');
+        return;
+      }
+      await ensureSepolia();
+      provider = new ethers.BrowserProvider(window.ethereum);
+      await provider.send('eth_requestAccounts', []);
+      signer = await provider.getSigner();
+      const addr = await signer.getAddress();
+      elements.account.textContent = addr.slice(0, 6) + '...' + addr.slice(-4);
+      elements.connectBtn.textContent = 'Connected';
+      elements.connectBtn.disabled = true;
+      elements.payBtn.disabled = false;
+      elements.checkBtn.disabled = false;
+    }
 
-    async function loadContract() {       
-      try {         
-        CONTRACT_ADDRESS = elements.contractAddr.value.trim();         
-        if (!ethers.isAddress(CONTRACT_ADDRESS)) {           
-          alert('Invalid contract address');           
-          return;         
-        }         
-        if (!provider) {           
-          await connect();         
-        }         
-        contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);         
-        currentPriceWei = await contract.price();         
-        elements.priceEth.textContent = ethers.formatEther(currentPriceWei);         
-        elements.status.textContent = 'Ready';         
-        log('Contract loaded. You can pay now.');       
-      } catch (e) {         
-        console.error(e);         
-        log('Failed to load contract. Check address/network.');       
-      }     
-    }      
+    async function loadContract() {
+      try {
+        CONTRACT_ADDRESS = elements.contractAddr.value.trim();
+        if (!ethers.isAddress(CONTRACT_ADDRESS)) {
+          alert('Invalid contract address');
+          return;
+        }
+        if (!provider) {
+          await connect();
+        }
+        contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
+        currentPriceWei = await contract.price();
+        elements.priceEth.textContent = ethers.formatEther(currentPriceWei);
+        elements.status.textContent = 'Ready';
+        log('Contract loaded. You can pay now.');
+      } catch (e) {
+        console.error(e);
+        log('Failed to load contract. Check address/network.');
+      }
+    }
 
-    async function pay() {       
-      try {         
-        if (!contract) await loadContract();         
-        const tx = await contract.payForService({ value: currentPriceWei });         
-        log('Transaction sent: ' + tx.hash + ' ...waiting');         
-        const receipt = await tx.wait();         
-        log('Success! Block #' + receipt.blockNumber);         
-        elements.unlocked.classList.remove('hidden');       
-      } catch (e) {         
-        console.error(e);         
-        log(e?.shortMessage || e?.message || 'Payment failed');       
-      }     
-    }      
+    async function pay() {
+      try {
+        if (!contract) await loadContract();
+        const tx = await contract.payForService({ value: currentPriceWei });
+        log('Transaction sent: ' + tx.hash + ' ...waiting');
+        const receipt = await tx.wait();
+        log('Success! Block #' + receipt.blockNumber);
+        elements.unlocked.classList.remove('hidden');
+      } catch (e) {
+        console.error(e);
+        log(e?.shortMessage || e?.message || 'Payment failed');
+      }
+    }
 
-    async function checkAccess() {       
-      try {         
-        if (!contract) await loadContract();         
-        const user = await signer.getAddress();         
-        const ok = await contract.checkAccess(user);         
-        if (ok) {           
-          log('Access = TRUE');           
-          elements.unlocked.classList.remove('hidden');         
-        } else {           
-          log('Access = FALSE (please pay exactly the price)');         
-        }       
-      } catch (e) {         
-        console.error(e);         
-        log('Check failed');       
-      }     
-    }      
+    async function checkAccess() {
+      try {
+        if (!contract) await loadContract();
+        const user = await signer.getAddress();
+        const ok = await contract.checkAccess(user);
+        if (ok) {
+          log('Access = TRUE');
+          elements.unlocked.classList.remove('hidden');
+        } else {
+          log('Access = FALSE (please pay exactly the price)');
+        }
+      } catch (e) {
+        console.error(e);
+        log('Check failed');
+      }
+    }
 
-    // wire up     
-    elements.connectBtn.onclick = connect;     
-    elements.loadBtn.onclick = loadContract;     
-    elements.payBtn.onclick = pay;     
-    elements.checkBtn.onclick = checkAccess;      
+    // wire up
+    elements.connectBtn.onclick = connect;
+    elements.loadBtn.onclick = loadContract;
+    elements.payBtn.onclick = pay;
+    elements.checkBtn.onclick = checkAccess;
 
-    // auto: if MetaMask present, show network name on load     
-    if (window.ethereum) {       
-      window.ethereum.on('chainChanged', () => location.reload());       
-      window.ethereum.on('accountsChanged', () => location.reload());     
-    }   
-  </script> 
-</body> 
+    // auto: if MetaMask present, show network name on load
+    if (window.ethereum) {
+      window.ethereum.on('chainChanged', () => location.reload());
+      window.ethereum.on('accountsChanged', () => location.reload());
+    }
+  </script>
+</body>
 </html>
